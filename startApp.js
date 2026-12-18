@@ -4,11 +4,10 @@ const mongoosePromise = mongoose.connect(process.env.MONGOOSE_DB);
 
 // Only start listening once the database connection is ready
 async function runServer(app, PORT = 3000) {
-  const postgresPromise = postgres.initialize();
-  await Promise.all([postgresPromise, mongoosePromise])
+  await Promise.all([postgres.initialize(), mongoosePromise]);
   app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
   });
 }
 
-module.exports = { runServer };
+module.exports = { runServer, mongoosePromise };

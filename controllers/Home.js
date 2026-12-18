@@ -11,7 +11,7 @@ const index = async (req, res) => {
     overdue: await CheckoutModel.countOverdue(),
   };
   const dueNext = await CheckoutModel.getOpen();
-  res.render("index", { title: "Dashboard", stats, dueNext });
+  res.render("index", { title: "Dashboard", stats, dueNext, visitedGear: req.session.visitedGear || [] });
 };
 
 module.exports = { index };

@@ -6,6 +6,12 @@
       <li class="nav-item"><a class="nav-link" href="/members">Members</a></li>
       <li class="nav-item"><a class="nav-link" href="/checkouts">Checkouts</a></li>
       <li class="nav-item"><a class="btn btn-light btn-sm mt-1" href="/checkouts/new">Check Out Gear</a></li>
+      <% if (locals.user) { %>
+        <li class="nav-item"><span class="nav-link">Hi, <%= user %></span></li>
+        <li class="nav-item"><a class="nav-link" href="/logout">Sign out</a></li>
+      <% } else { %>
+        <li class="nav-item"><a class="nav-link" href="/auth/google">Sign in with Google</a></li>
+      <% } %>
     </ul>
   </div>
 </nav>

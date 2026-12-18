@@ -18,6 +18,8 @@
     "express": "^4.22.3",
     "express-session": "^1.19.0",
     "mongoose": "^9.13.6",
+    "passport": "^0.7.0",
+    "passport-google-oidc": "^0.1.0",
     "pg": "^8.23.1",
     "qrcode": "^1.5.4",
     "reflect-metadata": "^0.2.2",

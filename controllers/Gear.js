@@ -37,6 +37,12 @@ const show = async (req, res) => {
   if (!gear) {
     return;
   }
+  if (!req.session.visitedGear) {
+    req.session.visitedGear = [];
+  }
+  if (!req.session.visitedGear.some(item => item.id === gear.id)) {
+    req.session.visitedGear.push({ id: gear.id, name: gear.name });
+  }
   const history = await CheckoutModel.getForGear(gear.id);
 
   // Question 11: a printable QR tag that points back to this page
