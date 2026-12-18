@@ -6,7 +6,9 @@ const Home = require("./controllers/Home");
 const gearRoutes = require("./routes/Gear");
 const memberRoutes = require("./routes/Member");
 const checkoutRoutes = require("./routes/Checkout");
+const { requestLogger } = require("./middleware/logger");
 const { runServer } = require("./startApp");
+const { MongoStore } = require("connect-mongo")
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,6 +18,7 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
+app.use(requestLogger);
 
 // Dashboard
 app.get("/", Home.index);
