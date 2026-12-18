@@ -1,0 +1,6 @@
+<%# Pass: checkout (an open one). Red once the due date has passed. %>
+<% if (checkout.isOverdue) { %>
+  <span class="badge bg-danger">Overdue (due <%= checkout.dueOn %>)</span>
+<% } else { %>
+  <span class="badge bg-secondary">Due <%= checkout.dueOn %></span>
+<% } %>

@@ -1,0 +1,18 @@
+<%# Pass: checkout (loaded with its gear and member) %>
+<tr>
+  <td><a href="/gear/<%= checkout.gear.id %>"><%= checkout.gear.name %></a></td>
+  <td><a href="/members/<%= checkout.member.id %>"><%= checkout.member.getFullName() %></a></td>
+  <td><%= checkout.checkedOutOn %></td>
+  <td>
+    <% if (checkout.isOpen) { %>
+      <%- include("due-badge", { checkout }) %>
+    <% } else { %>
+      <span class="text-muted">Returned <%= checkout.returnedOn %></span>
+    <% } %>
+  </td>
+  <td class="text-end">
+    <% if (checkout.isOpen) { %>
+      <%- include("return-button", { checkout }) %>
+    <% } %>
+  </td>
+</tr>

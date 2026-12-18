@@ -1,0 +1,49 @@
+<%#
+  Used for both Add and Edit. Pass:
+    gear   - the item being edited (or a blank one)
+    action - where the form POSTs ("/gear" or "/gear/:id/edit")
+    conditions - the Condition dropdown choices
+    errors - list of problems from the last submit
+%>
+<%- include("../partials/layout/top", { title }) %>
+
+<nav class="small mb-2"><a href="<%= gear.id ? `/gear/${gear.id}` : "/gear" %>">&larr; Back</a></nav>
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm"><div class="card-body">
+      <h1 class="h4 mb-3"><%= title %></h1>
+      <%- include("../partials/components/form-errors", { errors }) %>
+      <form method="POST" action="<%= action %>">
+        <div class="mb-3">
+          <label class="form-label" for="name">Name</label>
+          <input class="form-control" id="name" name="name" value="<%= gear.name || "" %>" required>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="category">Category</label>
+            <input class="form-control" id="category" name="category" value="<%= gear.category || "" %>" placeholder="Camping, Hiking, Winter..." required>
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label" for="condition">Condition</label>
+            <select class="form-select" id="condition" name="condition">
+              <% conditions.forEach(condition => { %>
+                <option <%= condition === gear.condition ? "selected" : "" %>><%= condition %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label" for="dailyFee">Daily fee ($)</label>
+            <input class="form-control" id="dailyFee" name="dailyFee" type="number" min="0" step="0.5" value="<%= gear.dailyFee ?? "" %>">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="description">Description</label>
+          <textarea class="form-control" id="description" name="description" rows="3"><%= gear.description || "" %></textarea>
+        </div>
+        <button class="btn btn-primary">Save</button>
+      </form>
+    </div></div>
+  </div>
+</div>
+
+<%- include("../partials/layout/bottom") %>

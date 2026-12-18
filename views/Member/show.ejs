@@ -1,0 +1,23 @@
+<%- include("../partials/layout/top", { title }) %>
+
+<nav class="small mb-2"><a href="/members">&larr; All members</a></nav>
+<%- include("../partials/components/page-header", {
+  heading: member.getFullName(),
+  subheading: `${member.email} · member since ${member.joinedOn}`,
+  actionLabel: "Check out gear",
+  actionHref: `/checkouts/new?memberId=${member.id}`,
+}) %>
+
+<h2 class="h5 mb-3">Checked out now</h2>
+<%- include("../partials/components/checkout-table", {
+  checkouts: current,
+  emptyMessage: `${member.firstName} doesn't have anything checked out right now.`,
+}) %>
+
+<h2 class="h5 my-3">History</h2>
+<%- include("../partials/components/checkout-table", {
+  checkouts: past,
+  emptyMessage: `${member.firstName} hasn't returned anything yet.`,
+}) %>
+
+<%- include("../partials/layout/bottom") %>

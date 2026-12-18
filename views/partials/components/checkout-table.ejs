@@ -1,0 +1,17 @@
+<%# Pass: checkouts, emptyMessage (shown instead of the table when there are none) %>
+<% if (checkouts.length) { %>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm rounded">
+      <thead class="table-light">
+        <tr><th>Gear</th><th>Member</th><th>Checked out</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% checkouts.forEach(checkout => { %>
+          <%- include("checkout-row", { checkout }) %>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <%- include("empty-state", { message: emptyMessage }) %>
+<% } %>

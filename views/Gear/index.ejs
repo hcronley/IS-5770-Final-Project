@@ -1,0 +1,39 @@
+<%- include("../partials/layout/top", { title }) %>
+
+<%- include("../partials/components/page-header", {
+  heading: "Gear Catalog",
+  subheading: `${gear.length} item(s)`,
+  actionLabel: "+ Add Gear",
+  actionHref: "/gear/new",
+}) %>
+
+<%# One button per category in the database. The current filter is the filled one. %>
+<div class="mb-3">
+  <a href="/gear" class="btn btn-sm <%= category ? "btn-outline-secondary" : "btn-secondary" %>">All</a>
+  <% categories.forEach(name => { %>
+    <a href="/gear?category=<%= encodeURIComponent(name) %>" class="btn btn-sm <%= name === category ? "btn-secondary" : "btn-outline-secondary" %>"><%= name %></a>
+  <% }) %>
+</div>
+
+<% if (gear.length) { %>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+      <thead class="table-light"><tr><th>Name</th><th>Category</th><th>Condition</th><th>Daily fee</th><th>Status</th></tr></thead>
+      <tbody>
+        <% gear.forEach(item => { %>
+          <tr>
+            <td><a href="/gear/<%= item.id %>" class="fw-semibold"><%= item.name %></a></td>
+            <td><%= item.category %></td>
+            <td><%= item.condition %></td>
+            <td><%- include("../partials/components/money", { amount: item.dailyFee }) %></td>
+            <td><%- include("../partials/components/status-badge", { isAvailable: item.isAvailable }) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <%- include("../partials/components/empty-state", { message: "There's no gear in this category yet." }) %>
+<% } %>
+
+<%- include("../partials/layout/bottom") %>

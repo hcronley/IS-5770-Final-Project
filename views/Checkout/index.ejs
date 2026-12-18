@@ -1,0 +1,21 @@
+<%- include("../partials/layout/top", { title }) %>
+
+<%- include("../partials/components/page-header", {
+  heading: "Checkouts",
+  subheading: `${open.length} item(s) out right now`,
+  actionLabel: "+ Check Out Gear",
+  actionHref: "/checkouts/new",
+}) %>
+
+<%- include("../partials/components/checkout-table", {
+  checkouts: open,
+  emptyMessage: "Nothing is checked out right now. Every piece of gear is on the shelf.",
+}) %>
+
+<h2 class="h5 my-3">Recently returned</h2>
+<%- include("../partials/components/checkout-table", {
+  checkouts: returned,
+  emptyMessage: "Nothing has been returned yet.",
+}) %>
+
+<%- include("../partials/layout/bottom") %>

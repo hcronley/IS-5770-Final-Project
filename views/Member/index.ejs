@@ -1,0 +1,47 @@
+<%#
+  Pass: members (each with outNow), newMember (fills the form back in after an error), errors
+%>
+<%- include("../partials/layout/top", { title }) %>
+
+<%- include("../partials/components/page-header", {
+  heading: "Members",
+  subheading: `${members.length} people can borrow gear`,
+}) %>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <% if (members.length) { %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+          <thead class="table-light"><tr><th>Name</th><th>Email</th><th>Joined</th><th>Out now</th></tr></thead>
+          <tbody>
+            <% members.forEach(member => { %>
+              <tr>
+                <td><a href="/members/<%= member.id %>" class="fw-semibold"><%= member.getFullName() %></a></td>
+                <td><%= member.email %></td>
+                <td><%= member.joinedOn %></td>
+                <td><span class="badge <%= member.outNow ? "bg-warning" : "bg-light text-dark" %>"><%= member.outNow %></span></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <%- include("../partials/components/empty-state", { message: "No members yet. Add the first one with the form." }) %>
+    <% } %>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h5">Add a member</h2>
+      <%- include("../partials/components/form-errors", { errors }) %>
+      <form method="POST" action="/members">
+        <input class="form-control mb-2" name="firstName" placeholder="First name" value="<%= newMember.firstName || "" %>" required>
+        <input class="form-control mb-2" name="lastName" placeholder="Last name" value="<%= newMember.lastName || "" %>" required>
+        <input class="form-control mb-3" name="email" type="email" placeholder="Email" value="<%= newMember.email || "" %>" required>
+        <button class="btn btn-primary w-100">Add member</button>
+      </form>
+    </div></div>
+  </div>
+</div>
+
+<%- include("../partials/layout/bottom") %>

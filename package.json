@@ -1,0 +1,21 @@
+{
+  "name": "wasatch-gear-library",
+  "version": "1.0.0",
+  "description": "IS 5770/6770 Midterm Exam: Wasatch Gear Library (Express + EJS + TypeORM)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^4.22.3",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^1.1.4"
+  }
+}

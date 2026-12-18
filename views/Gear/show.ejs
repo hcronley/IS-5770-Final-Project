@@ -1,0 +1,42 @@
+<%- include("../partials/layout/top", { title }) %>
+
+<nav class="small mb-2"><a href="/gear">&larr; All gear</a></nav>
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h1 class="h3 mb-1"><%= gear.name %></h1>
+        <p class="text-muted mb-2"><%= gear.category %> &middot; <%= gear.condition %> condition &middot; <%- include("../partials/components/money", { amount: gear.dailyFee }) %>/day</p>
+        <%- include("../partials/components/status-badge", { isAvailable: gear.isAvailable }) %>
+      </div>
+      <div class="text-end">
+        <a href="/gear/<%= gear.id %>/edit" class="btn btn-outline-secondary btn-sm">Edit</a>
+        <% if (gear.isAvailable) { %>
+          <a href="/checkouts/new?gearId=<%= gear.id %>" class="btn btn-primary btn-sm">Check out</a>
+        <% } %>
+      </div>
+    </div>
+    <% if (gear.description) { %>
+      <p class="mt-3 mb-0"><%= gear.description %></p>
+    <% } %>
+  </div>
+</div>
+
+<h2 class="h5 mb-3">Checkout history</h2>
+<%- include("../partials/components/checkout-table", {
+  checkouts: history,
+  emptyMessage: "This item has never been checked out.",
+}) %>
+
+<%# Question 11: printable QR tag made with the qrcode library %>
+<h2 class="h5 my-3">Gear tag</h2>
+<div class="card shadow-sm" style="max-width: 18rem">
+  <div class="card-body text-center">
+    <img src="<%= qrCode %>" alt="QR code linking to <%= pageUrl %>" width="180" height="180">
+    <div class="fw-semibold mt-2"><%= gear.name %></div>
+    <div class="small text-muted">#<%= gear.id %> &middot; Scan to open this page</div>
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="window.print()">Print tag</button>
+  </div>
+</div>
+
+<%- include("../partials/layout/bottom") %>
