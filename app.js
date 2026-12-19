@@ -3,6 +3,7 @@ require("reflect-metadata");
 require("./auth/Google");
 const express = require("express");
 const session = require("express-session")
+const helmet = require("helmet");
 const path = require("path");
 const passport = require("passport");
 const Home = require("./controllers/Home");
@@ -16,6 +17,7 @@ const { MongoStore } = require("connect-mongo")
 
 
 const app = express();
+app.use(helmet());
 const PORT = process.env.PORT || 3000;
 
 app.use(session({

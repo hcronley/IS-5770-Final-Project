@@ -1,0 +1,1 @@
+document.getElementById("print-tag").addEventListener("click", () => window.print());

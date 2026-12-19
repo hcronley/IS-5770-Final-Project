@@ -17,6 +17,7 @@
     "ejs": "^7.0.2",
     "express": "^4.22.3",
     "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
     "mongoose": "^9.13.6",
     "passport": "^0.7.0",
     "passport-google-oidc": "^0.1.0",

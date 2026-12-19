@@ -35,7 +35,8 @@
     <img src="<%= qrCode %>" alt="QR code linking to <%= pageUrl %>" width="180" height="180">
     <div class="fw-semibold mt-2"><%= gear.name %></div>
     <div class="small text-muted">#<%= gear.id %> &middot; Scan to open this page</div>
-    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="window.print()">Print tag</button>
+    <button type="button" id="print-tag" class="btn btn-outline-secondary btn-sm mt-2">Print tag</button>
+    <script src="/js/print-tag.js"></script>
   </div>
 </div>
 
