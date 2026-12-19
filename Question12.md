@@ -1,3 +1,6 @@
+## Github link
+https://github.com/hcronley/IS-5770-Final-Project
+
 # Final Question 12: Helmet
 
 ## What I chose
@@ -8,7 +11,6 @@ I chose helmet which helps security for Node/Express apps. It basically sets HTT
 Having added security measures with a public site on Render, Google sign-in, session cookies, an open API ensures that the application has the ability to restrict risky behaviors which defends against several client-side and network attacks.
 
 ## Where I used it
-<!-- List the files and what changed in each -->
 - `app.js`: `app.use(helmet())` and `const helmet = require("helmet");`
 - `views/Gear/show.ejs`: Removed the inline `onclick` handler on the print-tag button to work with Helmet's default CSP (`script-src-attr 'none'`), and loaded the external script
 - `public/js/print-tag.js`: Added the click listener (`document.getElementById("print-tag").addEventListener("click", () => window.print())`) instead of relying on inline JavaScript
